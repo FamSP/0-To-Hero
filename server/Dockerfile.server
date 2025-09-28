@@ -1,0 +1,19 @@
+FROM node:22-alpine
+
+WORKDIR /app
+
+# ย้ายมาโฟล์เดอร์ปัจจุบัน มี * เอาทุกอย่างที่มาจาก package.json
+COPY package*.json ./
+
+RUN npm install -g nodemon && npm install
+
+
+# copy จาก ผู้ใช้ทางฝั่งซ้าย ไปยังฝั่งขวาคือ server 
+COPY . .
+
+# localhost server post 5000
+EXPOSE 5000
+#for use nodemon in docker
+CMD [ "nodemon", "index.js" ] 
+# CMD [ "npm" ,"start" ]
+
